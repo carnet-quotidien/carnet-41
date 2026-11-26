@@ -1,7 +1,7 @@
 // État global (signaux) + sauvegarde différée de 300 ms + instantané quotidien.
 import { computed, signal } from '@preact/signals';
 import type { Etat, ISODate, Journee } from './schema';
-import { chargerEtat, ecrireEtat, ecrireInstantane, listerInstantanes, PREFIXE_SNAP } from './storage';
+import { chargerEtat, CLE_ETAT, ecrireEtat, ecrireInstantane, listerInstantanes, PREFIXE_SNAP, validerEtat } from './storage';
 import { etatParDefaut } from '../config/defaults';
 import { maintenant } from '../engine/clock';
 import { dateLogique, jourDuCycle, phaseDe } from '../engine/dates';
@@ -71,6 +71,16 @@ export function initStore(): void {
     else rafraichirHorloge();
   });
   window.addEventListener('pagehide', sauverMaintenant);
+  // Appli ouverte dans un autre onglet : on reprend son état au lieu de l'écraser.
+  window.addEventListener('storage', (ev) => {
+    if (ev.key !== CLE_ETAT || !ev.newValue) return;
+    try {
+      const autre = validerEtat(JSON.parse(ev.newValue));
+      if (autre) etat.value = autre;
+    } catch {
+      /* ignoré */
+    }
+  });
   // première ouverture du jour + date d'installation
   maj((x) => {
     const jour = dateLogique(horloge.value, x.reglages.basculeJour);

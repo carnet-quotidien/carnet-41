@@ -384,3 +384,39 @@ describe('programme modifiable', () => {
     expect(ajouterJours(autre.debut, 40)).toBe(autre.fin);
   });
 });
+
+import { calculerMaintenant, retourNecessaire } from '../src/engine/maintenant';
+
+describe('carte Maintenant', () => {
+  it('suit le moment de la journée et le réveil', () => {
+    const e = etatTest();
+    expect(calculerMaintenant(e, utc('2026-11-27T07:00:00'))).toEqual({ type: 'repos', reveil: '07:30' });
+    expect(calculerMaintenant(e, utc('2026-11-27T08:00:00'))).toEqual({ type: 'pilier', pilier: 'lancement' });
+    e.reglages.reveil = '06:30';
+    expect(calculerMaintenant(e, utc('2026-11-27T07:00:00'))).toEqual({ type: 'pilier', pilier: 'lancement' });
+    expect(calculerMaintenant(e, utc('2026-11-27T13:00:00'))).toEqual({ type: 'pilier', pilier: 'bouger' });
+    expect(calculerMaintenant(e, utc('2026-11-27T19:00:00'))).toEqual({ type: 'pilier', pilier: 'propre' });
+  });
+  it('soir : propre, puis clean dès 20 h, puis fini', () => {
+    const e = avec(etatTest(), jour('2026-11-27', 'vide', { piliers: { lancement: 'rien', bouger: 'rien', creer: 'rien', propre: 'plancher', clean: 'rien' } }));
+    expect(calculerMaintenant(e, utc('2026-11-27T19:00:00'))).toEqual({ type: 'prochain', pilier: 'clean', heure: '20:00' });
+    expect(calculerMaintenant(e, utc('2026-11-27T21:00:00'))).toEqual({ type: 'clean' });
+    expect(calculerMaintenant(e, utc('2026-11-28T01:00:00'))).toEqual({ type: 'clean' });
+    declarerClean(e, '2026-11-27');
+    expect(calculerMaintenant(e, utc('2026-11-27T21:00:00')).type).toBe('versement');
+  });
+  it('un versement de vente passe en premier', () => {
+    const e = etatTest();
+    ajouterVente(e, '2026-11-27', { montant: 9000, livres: 1, canal: 'direct' });
+    const m = calculerMaintenant(e, utc('2026-11-27T10:00:00'));
+    expect(m.type === 'versement' && m.mouvement.montant).toBe(1800);
+  });
+  it('retour sans honte après absence, pas le premier jour', () => {
+    const e = avec(etatTest(), jour('2026-11-26', 'tenu'));
+    expect(retourNecessaire(e, '2026-11-26')).toBe(false);
+    expect(retourNecessaire(e, '2026-11-27')).toBe(false);
+    expect(retourNecessaire(e, '2026-11-30')).toBe(true);
+    e.meta.retourTraite = '2026-11-30';
+    expect(retourNecessaire(e, '2026-11-30')).toBe(false);
+  });
+});

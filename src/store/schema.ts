@@ -2,6 +2,9 @@
 // Les champs marqués « ajout » complètent le modèle de base sans le contredire (voir DECISIONS.md).
 import { z } from 'zod';
 
+// Pas d'eval : compatible avec la Content-Security-Policy stricte.
+z.config({ jitless: true });
+
 export type ISODate = string; // 'YYYY-MM-DD', journée logique (UTC+0)
 
 export const PILIERS = ['lancement', 'bouger', 'creer', 'propre', 'clean'] as const;
