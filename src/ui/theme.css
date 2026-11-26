@@ -176,6 +176,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: 8px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  text-decoration: none;
 }
 .fab-envie .point {
   width: 10px;
@@ -193,6 +194,7 @@ button { cursor: pointer; }
   margin: 4px 0 14px;
 }
 .entete .j {
+  margin: 0;
   font-family: var(--f-titre);
   font-size: 40px;
   font-weight: 800;
