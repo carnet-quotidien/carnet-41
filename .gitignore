@@ -1,0 +1,13 @@
+PROMPT.md
+PLAN.md
+DECISIONS.md
+BACKLOG.md
+GUIDE.md
+node_modules/
+dist/
+dev-dist/
+test-results/
+playwright-report/
+lighthouse/
+*.log
+.claude/
