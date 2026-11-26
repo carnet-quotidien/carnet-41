@@ -2,7 +2,7 @@
 import { useEffect } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import { chemin, ongletActif, segments, aller } from './router';
-import { etat, aujourdhui } from './store/state';
+import { etat, aujourdhui, ecritureImpossible, montrerToast, sourceChargement } from './store/state';
 import { BOUTON_ENVIE, ONGLETS_TEXTE } from './content/textes';
 import { IcoAujourdhui, IcoCoffre, IcoOutils, IcoParcours } from './ui/icones';
 import { Toast, Victoire } from './ui/composants';
@@ -134,6 +134,10 @@ export function App() {
   const premier = s[0] ?? 'aujourdhui';
 
   useEffect(() => {
+    if (sourceChargement.value === 'instantane') montrerToast('Données reprises depuis le dernier instantané.', 5000);
+  }, []);
+
+  useEffect(() => {
     document.title = e.reglages.nomAppli || 'RESET 41';
   }, [e.reglages.nomAppli]);
 
@@ -151,6 +155,11 @@ export function App() {
   return (
     <>
       <main class={`app ${plein ? 'plein-ecran' : 'avec-tabs'}`} id="contenu">
+        {ecritureImpossible.value && (
+          <p class="bandeau braise" role="alert">
+            Impossible d’enregistrer sur ce téléphone (stockage plein ou navigation privée). Exporte ta sauvegarde.
+          </p>
+        )}
         <Ecran s={s.length ? s : ['aujourdhui']} key={cleEcran(s)} />
       </main>
       {!plein && <BarreOnglets />}
