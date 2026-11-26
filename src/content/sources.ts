@@ -1,0 +1,20 @@
+// Annexe F — Sources (écran « Sources »).
+export const SOURCES = [
+  'Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119.',
+  'Gawrilow, C., & Gollwitzer, P. M. (2008). Implementation intentions facilitate response inhibition in children with ADHD. Cognitive Therapy and Research, 32, 261–280.',
+  'Sharif, M. A., & Shu, S. B. Designing more effective goals by using emergency reserves: A field experiment ; et (2021) Nudging persistence after failure through emergency reserves. Organizational Behavior and Human Decision Processes, 163, 17–29.',
+  'Silverman, J., & Barasch, A. (2023). On or off track: How (broken) streaks affect consumer decisions. Journal of Consumer Research, 49(6), 1095–1117.',
+  'Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology.',
+  'Yang, Y., Wu, C.-H., Sun, L., Zhang, T.-R., & Luo, J. (2025). The impact of physical activity on inhibitory control of adult ADHD: a systematic review and meta-analysis. Journal of Global Health, 15, 04025.',
+  'Dai, H., Milkman, K. L., & Riis, J. (2014). The fresh start effect: Temporal landmarks motivate aspirational behavior. Management Science, 60(10), 2563–2582.',
+  'Larimer, M. E., Palmer, R. S., & Marlatt, G. A. (1999). Relapse prevention: An overview of Marlatt’s cognitive-behavioral model. Alcohol Research & Health, 23(2), 151–160.',
+  'Wohl, M. J. A., Pychyl, T. A., & Bennett, S. H. (2010). I forgive myself, now I can study. Personality and Individual Differences, 48(7), 803–808.',
+  'Bowen, S., et al. (2014). Relative efficacy of mindfulness-based relapse prevention, standard relapse prevention, and treatment as usual for substance use disorders. JAMA Psychiatry, 71(5), 547–556.',
+  'Prendergast, M., et al. (2006). Contingency management for treatment of substance use disorders: a meta-analysis. Addiction, 101(11), 1546–1560.',
+  'Soman, D., & Cheema, A. (2011). Earmarking and partitioning: Increasing saving by low-income households. Journal of Marketing Research.',
+  'Soman, D., & Zhao, M. (2011). The fewer the better: Number of goals and savings behavior. Journal of Marketing Research.',
+  'Milkman, K. L., Minson, J. A., & Volpp, K. G. (2014). Holding the Hunger Games hostage at the gym: An evaluation of temptation bundling. Management Science, 60(2), 283–299.',
+  'Safren, S. A., et al. (2010). Cognitive behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD and persistent symptoms. JAMA, 304(8), 875–880.',
+  'Bryan, C. J., Walton, G. M., Rogers, T., & Dweck, C. S. (2011). Motivating voter turnout by invoking the self. PNAS, 108(31), 12653–12656 ; et Gerber, A. S., et al. (2016), réplication sans effet.',
+  'Budney, A. J., et al. (2003). The time course and significance of cannabis withdrawal. Journal of Abnormal Psychology ; et revue « Clinical management of cannabis withdrawal » (2021).',
+];
